@@ -1,0 +1,26 @@
+/**
+ * Aturan responsif tema Fresh Consultant (1280px, 768px, 375px).
+ * Detail per halaman akan dilengkapi pada masing-masing fase dan Fase 6.
+ */
+
+@media (max-width: 1024px) {
+	:root {
+		--container-padding: 20px;
+	}
+}
+
+@media (max-width: 768px) {
+	.fc-section {
+		padding-block: 40px;
+	}
+}
+
+@media (max-width: 480px) {
+	:root {
+		--container-padding: 16px;
+	}
+
+	.fc-section {
+		padding-block: 32px;
+	}
+}
