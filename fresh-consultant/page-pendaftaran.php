@@ -51,8 +51,6 @@ $worker_image  = FC_THEME_URI . '/assets/img/daftar-pelatihan.webp';
 				<form id="fc-stepper-form" class="fc-stepper-form" novalidate>
 					<input type="hidden" name="sumber_form" value="Form 3 Langkah">
 
-					<div id="fc-stepper-feedback" class="fc-form-feedback" role="status" aria-live="polite" hidden></div>
-
 					<!-- Langkah 1: Informasi Pelatihan -->
 					<div class="fc-step-panel is-active" data-step="1">
 						<h3 class="fc-step-panel__title"><?php esc_html_e( 'Informasi Pelatihan', 'fresh-consultant' ); ?></h3>

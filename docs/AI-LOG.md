@@ -51,8 +51,8 @@
 ## Fase 7 — Audit Kualitas, Dokumentasi, & Uji Install dari Nol
 - Prompt: Melakukan audit keamanan & kebersihan file, menyusun `README.md` lengkap (termasuk screenshot, versi teruji, keamanan, batasan, kredit aset, dan rincian AI), merapikan folder `docs/`, serta menguji instalasi bersih dari nol (`docker compose down -v` lalu `up -d`).
 - Dibantu AI: Audit escaping/sanitasi/nonce, penyelarasan versi tema `style.css` & escaping `index.php`, pengambilan 4 screenshot headless Chrome ke `docs/screenshots/` dan verifikasi horizontal overflow (`1280px`, `768px`, `375px`), penulisan `README.md`, serta uji bersih penuh (`down -v` → `up -d`).
-- Saya ubah/perbaiki: Meminta penyusunan folder `docs/`, penambahan 9 poin dokumentasi di `README.md`, serta pemisahan bagian AI yang jujur antara temuan sendiri, bantuan AI, dan pemahaman teknis.
-- Masalah yang ditemui: Tidak ada error pada tema (`debug.log` bersih) dan seluruh viewport (`1280px`, `768px`, `375px`) lolos tanpa horizontal overflow (`scrollWidth <= clientWidth`).
+- Saya ubah/perbaiki: Meminta penyusunan folder `docs/`, penambahan 9 poin dokumentasi di `README.md`, pemisahan bagian AI yang jujur, serta penggantian notifikasi ganda (banner inline + toast) menjadi satu pop-up modal terpusat (`fcShowPopup`) untuk status berhasil maupun gagal pada form 3 langkah dan form sidebar detail.
+- Masalah yang ditemui: Tidak ada error pada tema (`debug.log` bersih) dan seluruh viewport (`1280px`, `768px`, `375px`) lolos tanpa horizontal overflow (`scrollWidth <= clientWidth`); ditemukan notifikasi submit tampil ganda (banner inline + toast) sehingga disatukan menjadi pop-up modal tunggal.
 
 
 

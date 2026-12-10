@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', function () {
 	const stepBars = document.querySelectorAll('[data-step-bar]');
 	const counterEl = document.getElementById('fc-step-counter');
 	const nextLabelEl = document.getElementById('fc-step-next-label');
-	const feedbackEl = document.getElementById('fc-stepper-feedback');
 	const submitBtn = document.getElementById('fc-stepper-submit');
 
 	const nextLabels = {
@@ -111,16 +110,8 @@ document.addEventListener('DOMContentLoaded', function () {
 	}
 
 	function showFeedback(type, message) {
-		if (!feedbackEl) {
-			return;
-		}
-		feedbackEl.hidden = false;
-		feedbackEl.classList.remove('is-success', 'is-error');
-		feedbackEl.classList.add(type === 'success' ? 'is-success' : 'is-error');
-		feedbackEl.textContent = message;
-
-		if (typeof window.fcShowToast === 'function') {
-			window.fcShowToast(type, message);
+		if (typeof window.fcShowPopup === 'function') {
+			window.fcShowPopup(type, message);
 		}
 	}
 
@@ -169,9 +160,6 @@ document.addEventListener('DOMContentLoaded', function () {
 		if (submitBtn) {
 			submitBtn.disabled = true;
 			submitBtn.textContent = 'Mengirim...';
-		}
-		if (feedbackEl) {
-			feedbackEl.hidden = true;
 		}
 
 		const formData = new FormData(form);

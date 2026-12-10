@@ -272,8 +272,6 @@ while ( have_posts() ) :
 							<span class="fc-field-error" aria-live="polite"></span>
 						</div>
 
-						<div class="fc-form-feedback" role="status" aria-live="polite" hidden></div>
-
 						<button type="submit" class="fc-btn-pill fc-btn-pill--primary fc-sidebar-form-card__submit">
 							<?php esc_html_e( 'Daftar Pelatihan Sekarang', 'fresh-consultant' ); ?>
 						</button>

@@ -171,34 +171,85 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	}
 
-	// Helper toast notification global (dipakai form 3 langkah & form sidebar detail).
-	window.fcShowToast = function (type, message) {
-		let container = document.getElementById('fc-toast-container');
-		if (!container) {
-			container = document.createElement('div');
-			container.id = 'fc-toast-container';
-			container.className = 'fc-toast-container';
-			document.body.appendChild(container);
+	// Helper pop-up modal notifikasi global (dipakai form 3 langkah & form sidebar detail).
+	window.fcShowPopup = function (type, message) {
+		const isSuccess = type === 'success';
+		const prevFocus = document.activeElement;
+
+		const existing = document.getElementById('fc-popup-backdrop');
+		if (existing) {
+			existing.remove();
 		}
 
-		const toast = document.createElement('div');
-		toast.className = 'fc-toast ' + (type === 'success' ? 'fc-toast--success' : 'fc-toast--error');
-		toast.setAttribute('role', 'status');
-		toast.textContent = message;
-		container.appendChild(toast);
+		const backdrop = document.createElement('div');
+		backdrop.id = 'fc-popup-backdrop';
+		backdrop.className = 'fc-popup-backdrop';
+		backdrop.setAttribute('role', 'presentation');
 
-		window.setTimeout(function () {
-			toast.classList.add('is-leaving');
-			window.setTimeout(function () {
-				toast.remove();
-			}, 300);
-		}, 4500);
+		const dialog = document.createElement('div');
+		dialog.className = 'fc-popup-dialog ' + (isSuccess ? 'is-success' : 'is-error');
+		dialog.setAttribute('role', 'dialog');
+		dialog.setAttribute('aria-modal', 'true');
+		dialog.setAttribute('aria-labelledby', 'fc-popup-title');
+		dialog.setAttribute('aria-describedby', 'fc-popup-message');
+
+		const iconWrap = document.createElement('div');
+		iconWrap.className = 'fc-popup-icon';
+		iconWrap.setAttribute('aria-hidden', 'true');
+		iconWrap.innerHTML = isSuccess
+			? '<svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M5 13L9.5 17.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+			: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+
+		const titleEl = document.createElement('h3');
+		titleEl.id = 'fc-popup-title';
+		titleEl.className = 'fc-popup-title';
+		titleEl.textContent = isSuccess ? 'Pendaftaran Berhasil' : 'Pendaftaran Gagal';
+
+		const msgEl = document.createElement('p');
+		msgEl.id = 'fc-popup-message';
+		msgEl.className = 'fc-popup-message';
+		msgEl.textContent = message;
+
+		const closeBtn = document.createElement('button');
+		closeBtn.type = 'button';
+		closeBtn.className = 'fc-btn-pill fc-btn-pill--primary fc-popup-close';
+		closeBtn.textContent = isSuccess ? 'OK, Mengerti' : 'Tutup';
+
+		function closePopup() {
+			document.removeEventListener('keydown', onKeyDown);
+			backdrop.remove();
+			if (prevFocus && typeof prevFocus.focus === 'function') {
+				prevFocus.focus();
+			}
+		}
+
+		function onKeyDown(ev) {
+			if (ev.key === 'Escape') {
+				closePopup();
+			}
+		}
+
+		closeBtn.addEventListener('click', closePopup);
+		backdrop.addEventListener('click', function (ev) {
+			if (ev.target === backdrop) {
+				closePopup();
+			}
+		});
+		document.addEventListener('keydown', onKeyDown);
+
+		dialog.appendChild(iconWrap);
+		dialog.appendChild(titleEl);
+		dialog.appendChild(msgEl);
+		dialog.appendChild(closeBtn);
+		backdrop.appendChild(dialog);
+		document.body.appendChild(backdrop);
+
+		closeBtn.focus();
 	};
 
 	// Handler form pendaftaran cepat di sidebar Detail Pelatihan.
 	const quickForms = document.querySelectorAll('.fc-quick-form[data-fc-form="detail"]');
 	quickForms.forEach(function (quickForm) {
-		const feedback = quickForm.querySelector('.fc-form-feedback');
 		const submitBtn = quickForm.querySelector('button[type="submit"]');
 
 		function setQuickError(input, msg) {
@@ -262,9 +313,6 @@ document.addEventListener('DOMContentLoaded', function () {
 				submitBtn.disabled = true;
 				submitBtn.textContent = 'Mengirim...';
 			}
-			if (feedback) {
-				feedback.hidden = true;
-			}
 
 			const formData = new FormData(quickForm);
 			formData.append('action', 'fc_submit_pendaftaran');
@@ -280,31 +328,23 @@ document.addEventListener('DOMContentLoaded', function () {
 				})
 				.then(function (result) {
 					if (result && result.success) {
-						if (feedback) {
-							feedback.hidden = false;
-							feedback.className = 'fc-form-feedback is-success';
-							feedback.textContent = result.data.message;
-						}
-						window.fcShowToast('success', result.data.message);
+						window.fcShowPopup('success', result.data.message);
 						quickForm.reset();
 					} else {
 						const msg = result && result.data && result.data.message ? result.data.message : 'Gagal mengirim pendaftaran.';
-						if (feedback) {
-							feedback.hidden = false;
-							feedback.className = 'fc-form-feedback is-error';
-							feedback.textContent = msg;
+						if (result && result.data && result.data.errors) {
+							Object.keys(result.data.errors).forEach(function (fieldName) {
+								const targetInput = quickForm.querySelector('[name="' + fieldName + '"]');
+								if (targetInput) {
+									setQuickError(targetInput, result.data.errors[fieldName]);
+								}
+							});
 						}
-						window.fcShowToast('error', msg);
+						window.fcShowPopup('error', msg);
 					}
 				})
 				.catch(function () {
-					const msg = 'Gagal terhubung ke server. Silakan coba lagi.';
-					if (feedback) {
-						feedback.hidden = false;
-						feedback.className = 'fc-form-feedback is-error';
-						feedback.textContent = msg;
-					}
-					window.fcShowToast('error', msg);
+					window.fcShowPopup('error', 'Gagal terhubung ke server. Silakan coba lagi.');
 				})
 				.finally(function () {
 					if (submitBtn) {

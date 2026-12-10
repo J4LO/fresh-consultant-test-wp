@@ -1373,26 +1373,6 @@ a.fc-pagination__btn--nav:hover {
 	min-height: 0;
 }
 
-.fc-form-feedback {
-	padding: 10px 14px;
-	border-radius: var(--radius-sm);
-	font-size: 0.84rem;
-	font-weight: 500;
-	margin-bottom: 14px;
-}
-
-.fc-form-feedback.is-success {
-	background-color: #DCFCE7;
-	color: #166534;
-	border: 1px solid #86EFAC;
-}
-
-.fc-form-feedback.is-error {
-	background-color: #FEE2E2;
-	color: #991B1B;
-	border: 1px solid #FCA5A5;
-}
-
 .fc-sidebar-form-card__submit {
 	width: 100%;
 	height: 44px;
@@ -1550,40 +1530,83 @@ a.fc-pagination__btn--nav:hover {
 	justify-content: flex-end;
 }
 
-/* Toast Notification */
-.fc-toast-container {
+/* Pop-up Modal Notification */
+@keyframes fcPopupIn {
+	from {
+		opacity: 0;
+		transform: scale(0.95) translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+	}
+}
+
+.fc-popup-backdrop {
 	position: fixed;
-	right: 20px;
-	bottom: 20px;
-	z-index: 999;
+	inset: 0;
+	z-index: 1000;
+	background-color: rgba(8, 24, 51, 0.56);
 	display: flex;
-	flex-direction: column;
-	gap: 10px;
-	max-width: 360px;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
 }
 
-.fc-toast {
-	padding: 13px 18px;
-	border-radius: var(--radius-md);
-	font-size: 0.875rem;
-	font-weight: 600;
-	box-shadow: 0 12px 30px rgba(8, 24, 51, 0.16);
-	transition: opacity 0.25s ease, transform 0.25s ease;
+.fc-popup-dialog {
+	width: 100%;
+	max-width: 420px;
+	background-color: #FFFFFF;
+	border-radius: 20px;
+	padding: 32px 28px 28px;
+	text-align: center;
+	box-shadow: 0 24px 60px rgba(8, 24, 51, 0.25);
+	animation: fcPopupIn 0.22s ease;
 }
 
-.fc-toast--success {
-	background-color: #166534;
-	color: #FFFFFF;
+.fc-popup-icon {
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	margin: 0 auto 18px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
-.fc-toast--error {
-	background-color: #991B1B;
-	color: #FFFFFF;
+.fc-popup-dialog.is-success .fc-popup-icon {
+	background-color: #DCFCE7;
+	color: var(--color-success);
 }
 
-.fc-toast.is-leaving {
-	opacity: 0;
-	transform: translateY(8px);
+.fc-popup-dialog.is-error .fc-popup-icon {
+	background-color: #FEE2E2;
+	color: var(--color-danger);
+}
+
+.fc-popup-title {
+	margin: 0 0 8px;
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: var(--color-navy);
+}
+
+.fc-popup-message {
+	margin: 0 0 24px;
+	font-size: 0.92rem;
+	line-height: 1.6;
+	color: var(--color-text-muted);
+}
+
+.fc-popup-close {
+	min-width: 150px;
+	height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fc-popup-dialog {
+		animation: none;
+	}
 }
 
 /* =========================================================
