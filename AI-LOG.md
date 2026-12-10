@@ -36,6 +36,13 @@
 - Saya ubah/perbaiki: -
 - Masalah yang ditemui: -
 
+## Fase 5 — Form Pendaftaran 3 Langkah & AJAX (`Design1.3.png`)
+- Prompt: Membuat template `page-pendaftaran.php`, `assets/js/form-stepper.js`, dan `inc/ajax-form.php` dengan validasi client/server, penyimpanan ke CPT `pendaftaran`, dan Mailpit.
+- Dibantu AI: Implementasi layout split 2 panel dengan progress bar 3 segmen, logika stepper + validasi JS (`form-stepper.js` & `main.js` untuk form sidebar detail), handler AJAX ber-nonce + sanitasi (`inc/ajax-form.php`), hook `phpmailer_init` ke Mailpit, gambar pekerja K3, dan toast notification.
+- Saya ubah/perbaiki: Memindahkan container `#fc-stepper-feedback` ke luar `.fc-step-panel` agar pesan sukses tetap terlihat setelah form reset ke Langkah 1, serta menambahkan filter `wp_mail_from` & `wp_mail_from_name` agar alamat From tidak memakai `wordpress@localhost`.
+- Masalah yang ditemui: PHPMailer menolak `wp_mail()` di Docker `localhost` karena alamat From bawaan `wordpress@localhost` dianggap tidak valid (`Invalid address: (From): wordpress@localhost`). Sudah diperbaiki lewat filter `wp_mail_from`.
+
+
 
 
 

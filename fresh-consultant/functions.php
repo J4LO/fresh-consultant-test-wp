@@ -91,6 +91,25 @@ function fc_enqueue_assets() {
 		FC_THEME_VERSION,
 		true
 	);
+
+	wp_localize_script(
+		'fc-main-script',
+		'fcAjax',
+		array(
+			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+			'nonce'   => wp_create_nonce( 'fc_pendaftaran_nonce' ),
+		)
+	);
+
+	if ( is_page_template( 'page-pendaftaran.php' ) ) {
+		wp_enqueue_script(
+			'fc-form-stepper',
+			FC_THEME_URI . '/assets/js/form-stepper.js',
+			array( 'fc-main-script' ),
+			FC_THEME_VERSION,
+			true
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'fc_enqueue_assets' );
 

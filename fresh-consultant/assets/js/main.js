@@ -91,4 +91,148 @@ document.addEventListener('DOMContentLoaded', function () {
 			tabLink.classList.add('is-active');
 		});
 	});
+
+	// Helper toast notification global (dipakai form 3 langkah & form sidebar detail).
+	window.fcShowToast = function (type, message) {
+		let container = document.getElementById('fc-toast-container');
+		if (!container) {
+			container = document.createElement('div');
+			container.id = 'fc-toast-container';
+			container.className = 'fc-toast-container';
+			document.body.appendChild(container);
+		}
+
+		const toast = document.createElement('div');
+		toast.className = 'fc-toast ' + (type === 'success' ? 'fc-toast--success' : 'fc-toast--error');
+		toast.setAttribute('role', 'status');
+		toast.textContent = message;
+		container.appendChild(toast);
+
+		window.setTimeout(function () {
+			toast.classList.add('is-leaving');
+			window.setTimeout(function () {
+				toast.remove();
+			}, 300);
+		}, 4500);
+	};
+
+	// Handler form pendaftaran cepat di sidebar Detail Pelatihan.
+	const quickForms = document.querySelectorAll('.fc-quick-form[data-fc-form="detail"]');
+	quickForms.forEach(function (quickForm) {
+		const feedback = quickForm.querySelector('.fc-form-feedback');
+		const submitBtn = quickForm.querySelector('button[type="submit"]');
+
+		function setQuickError(input, msg) {
+			const group = input.closest('.fc-form-group');
+			if (!group) {
+				return;
+			}
+			const errSpan = group.querySelector('.fc-field-error');
+			if (msg) {
+				group.classList.add('has-error');
+				if (errSpan) {
+					errSpan.textContent = msg;
+				}
+			} else {
+				group.classList.remove('has-error');
+				if (errSpan) {
+					errSpan.textContent = '';
+				}
+			}
+		}
+
+		function validateQuickInput(input) {
+			const val = (input.value || '').trim();
+			if (input.hasAttribute('required') && val === '') {
+				setQuickError(input, 'Field ini wajib diisi.');
+				return false;
+			}
+			if (input.type === 'email' && val !== '') {
+				const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+				if (!emailRegex.test(val)) {
+					setQuickError(input, 'Format email tidak valid.');
+					return false;
+				}
+			}
+			setQuickError(input, '');
+			return true;
+		}
+
+		quickForm.querySelectorAll('input, textarea').forEach(function (input) {
+			input.addEventListener('input', function () {
+				if (input.closest('.fc-form-group.has-error')) {
+					validateQuickInput(input);
+				}
+			});
+		});
+
+		quickForm.addEventListener('submit', function (event) {
+			event.preventDefault();
+			let valid = true;
+			quickForm.querySelectorAll('input:not([type="hidden"]), textarea').forEach(function (input) {
+				if (!validateQuickInput(input)) {
+					valid = false;
+				}
+			});
+			if (!valid || typeof window.fcAjax === 'undefined') {
+				return;
+			}
+
+			const origText = submitBtn ? submitBtn.textContent : '';
+			if (submitBtn) {
+				submitBtn.disabled = true;
+				submitBtn.textContent = 'Mengirim...';
+			}
+			if (feedback) {
+				feedback.hidden = true;
+			}
+
+			const formData = new FormData(quickForm);
+			formData.append('action', 'fc_submit_pendaftaran');
+			formData.append('nonce', window.fcAjax.nonce);
+
+			fetch(window.fcAjax.ajaxUrl, {
+				method: 'POST',
+				credentials: 'same-origin',
+				body: formData,
+			})
+				.then(function (res) {
+					return res.json();
+				})
+				.then(function (result) {
+					if (result && result.success) {
+						if (feedback) {
+							feedback.hidden = false;
+							feedback.className = 'fc-form-feedback is-success';
+							feedback.textContent = result.data.message;
+						}
+						window.fcShowToast('success', result.data.message);
+						quickForm.reset();
+					} else {
+						const msg = result && result.data && result.data.message ? result.data.message : 'Gagal mengirim pendaftaran.';
+						if (feedback) {
+							feedback.hidden = false;
+							feedback.className = 'fc-form-feedback is-error';
+							feedback.textContent = msg;
+						}
+						window.fcShowToast('error', msg);
+					}
+				})
+				.catch(function () {
+					const msg = 'Gagal terhubung ke server. Silakan coba lagi.';
+					if (feedback) {
+						feedback.hidden = false;
+						feedback.className = 'fc-form-feedback is-error';
+						feedback.textContent = msg;
+					}
+					window.fcShowToast('error', msg);
+				})
+				.finally(function () {
+					if (submitBtn) {
+						submitBtn.disabled = false;
+						submitBtn.textContent = origText;
+					}
+				});
+		});
+	});
 });
