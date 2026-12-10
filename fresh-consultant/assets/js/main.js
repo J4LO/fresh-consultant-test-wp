@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	});
 
-	// Active state tab navigasi Detail Pelatihan.
+	// Active state tab navigasi Detail Pelatihan + scroll spy ringan.
 	const detailTabs = document.querySelectorAll('.fc-detail-tabs__link');
 	detailTabs.forEach(function (tabLink) {
 		tabLink.addEventListener('click', function () {
@@ -91,6 +91,67 @@ document.addEventListener('DOMContentLoaded', function () {
 			tabLink.classList.add('is-active');
 		});
 	});
+
+	if (detailTabs.length > 0 && 'IntersectionObserver' in window) {
+		const tabSectionMap = new Map();
+		detailTabs.forEach(function (tabLink) {
+			const href = tabLink.getAttribute('href');
+			if (href && href.startsWith('#')) {
+				const target = document.querySelector(href);
+				if (target) {
+					tabSectionMap.set(target, tabLink);
+				}
+			}
+		});
+
+		if (tabSectionMap.size > 0) {
+			const tabObserver = new IntersectionObserver(
+				function (entries) {
+					entries.forEach(function (entry) {
+						if (entry.isIntersecting) {
+							const activeLink = tabSectionMap.get(entry.target);
+							if (activeLink) {
+								detailTabs.forEach(function (item) {
+									item.classList.remove('is-active');
+								});
+								activeLink.classList.add('is-active');
+							}
+						}
+					});
+				},
+				{ rootMargin: '-20% 0px -65% 0px', threshold: 0.01 }
+			);
+
+			tabSectionMap.forEach(function (_link, section) {
+				tabObserver.observe(section);
+			});
+		}
+	}
+
+	// Animasi reveal ringan saat elemen masuk viewport.
+	const revealTargets = document.querySelectorAll('.fc-training-card, .fc-detail-section, .fc-reg-card');
+	const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (revealTargets.length > 0 && !prefersReducedMotion && 'IntersectionObserver' in window) {
+		revealTargets.forEach(function (el) {
+			el.classList.add('fc-reveal');
+		});
+
+		const revealObserver = new IntersectionObserver(
+			function (entries, observer) {
+				entries.forEach(function (entry) {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('is-visible');
+						observer.unobserve(entry.target);
+					}
+				});
+			},
+			{ threshold: 0.08 }
+		);
+
+		revealTargets.forEach(function (el) {
+			revealObserver.observe(el);
+		});
+	}
 
 	// Helper toast notification global (dipakai form 3 langkah & form sidebar detail).
 	window.fcShowToast = function (type, message) {
