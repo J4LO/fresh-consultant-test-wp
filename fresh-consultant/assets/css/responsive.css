@@ -132,4 +132,91 @@
 	.fc-section {
 		padding-block: 32px;
 	}
+
+	.fc-header-inner {
+		gap: 12px;
+	}
+
+	.fc-logo-mark svg {
+		width: 144px;
+		height: 38px;
+	}
+
+	.fc-header-search-form {
+		gap: 8px;
+	}
+
+	.fc-header-search-form .fc-btn-pill {
+		padding-inline: 16px;
+	}
+
+	.fc-hero__title {
+		font-size: 1.48rem;
+		padding-left: 14px;
+		border-left-width: 4px;
+	}
+
+	.fc-filter-pills {
+		gap: 8px;
+	}
+
+	.fc-select-pill {
+		max-width: 100%;
+	}
+
+	.fc-select-pill select {
+		max-width: 100%;
+	}
+
+	.fc-training-card__thumb {
+		width: 92px;
+		height: 84px;
+	}
+
+	.fc-detail-hero {
+		padding: 32px 0;
+	}
+
+	.fc-detail-hero__actions .fc-btn-pill {
+		width: 100%;
+	}
+
+	.fc-detail-tabs__list {
+		gap: 20px;
+	}
+
+	.fc-sidebar-form-card {
+		padding: 20px 16px;
+	}
+
+	.fc-reg-section {
+		padding: 24px 0 56px;
+	}
+
+	.fc-reg-card__title {
+		font-size: 1.55rem;
+	}
+
+	.fc-reg-card__heading {
+		font-size: 1.25rem;
+	}
+
+	.fc-step-actions {
+		flex-wrap: wrap;
+	}
+
+	.fc-step-actions .fc-btn-pill {
+		flex: 1 1 auto;
+	}
+
+	.fc-footer-badges {
+		gap: 20px;
+	}
+
+	.fc-toast-container {
+		left: 16px;
+		right: 16px;
+		bottom: 16px;
+		max-width: none;
+	}
 }

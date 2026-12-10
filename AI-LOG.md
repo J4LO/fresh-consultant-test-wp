@@ -42,6 +42,13 @@
 - Saya ubah/perbaiki: Memindahkan container `#fc-stepper-feedback` ke luar `.fc-step-panel` agar pesan sukses tetap terlihat setelah form reset ke Langkah 1, serta menambahkan filter `wp_mail_from` & `wp_mail_from_name` agar alamat From tidak memakai `wordpress@localhost`.
 - Masalah yang ditemui: PHPMailer menolak `wp_mail()` di Docker `localhost` karena alamat From bawaan `wordpress@localhost` dianggap tidak valid (`Invalid address: (From): wordpress@localhost`). Sudah diperbaiki lewat filter `wp_mail_from`.
 
+## Fase 6 — Responsivitas (`375px`, `768px`, `1280px`) & Polish Interaksi
+- Prompt: Menyempurnakan responsivitas di viewport `375px`, `768px`, dan `1280px` tanpa horizontal scroll serta menambahkan animasi/transisi ringan.
+- Dibantu AI: Penambahan rule responsif mobile (`<= 480px`) untuk header search, kartu pelatihan, tab detail, form stepper, dan toast; perbaikan `overflow-x: clip` agar sticky sidebar tetap bekerja; transisi fade stepper, scroll spy tab detail, `IntersectionObserver` reveal, serta dukungan `prefers-reduced-motion`.
+- Saya ubah/perbaiki: -
+- Masalah yang ditemui: -
+
+
 
 
 

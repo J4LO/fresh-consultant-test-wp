@@ -11,6 +11,7 @@
 html {
 	scroll-behavior: smooth;
 	-webkit-text-size-adjust: 100%;
+	overflow-x: clip;
 }
 
 body {
@@ -20,7 +21,7 @@ body {
 	line-height: 1.6;
 	color: var(--color-text);
 	background-color: var(--color-surface);
-	overflow-x: hidden;
+	overflow-x: clip;
 }
 
 img {
@@ -1525,6 +1526,76 @@ a.fc-pagination__btn--nav:hover {
 .fc-toast.is-leaving {
 	opacity: 0;
 	transform: translateY(8px);
+}
+
+/* =========================================================
+   Transisi & Animasi Ringan (Fase 6)
+   ========================================================= */
+
+@keyframes fcStepFadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.fc-step-panel.is-active {
+	animation: fcStepFadeIn 0.28s ease;
+}
+
+.fc-detail-tabs__list {
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+}
+
+.fc-detail-tabs__list::-webkit-scrollbar {
+	display: none;
+}
+
+.fc-pagination__list {
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.fc-header-search-form input {
+	min-width: 0;
+}
+
+.fc-reveal {
+	opacity: 0;
+	transform: translateY(14px);
+	transition: opacity 0.42s ease, transform 0.42s ease;
+}
+
+.fc-reveal.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.fc-step-panel.is-active {
+		animation: none;
+	}
+
+	.fc-reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+
+	.fc-training-card,
+	.fc-btn-pill,
+	.fc-social-circle {
+		transition: none;
+	}
 }
 
 
