@@ -16,7 +16,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="fc-footer-grid">
 				<div class="fc-footer-company">
 					<a class="fc-footer-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-						<?php fc_the_logo_svg(); ?>
+						<img
+							class="fc-brand-logo-img"
+							src="<?php echo esc_url( FC_THEME_URI . '/assets/img/logo-fresh-consultant-white.svg' ); ?>"
+							alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
+							width="110"
+							height="56"
+						>
 					</a>
 
 					<h2 class="fc-footer-company-name">
@@ -35,14 +41,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<div class="fc-badge-group">
 							<span class="fc-badge-label"><?php esc_html_e( 'Terdaftar di', 'fresh-consultant' ); ?></span>
 							<div class="fc-badge-items">
-								<span class="fc-badge-pill" aria-label="<?php esc_attr_e( 'ALPK3 INDONESIA', 'fresh-consultant' ); ?>">
-									<svg viewBox="0 0 132 36" width="124" height="34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-										<rect width="132" height="36" rx="18" fill="#FFFFFF"/>
-										<circle cx="24" cy="18" r="9" fill="#16A34A"/>
-										<circle cx="24" cy="18" r="4" fill="#FFFFFF"/>
-										<text x="39" y="16" fill="#0F172A" font-family="Arial, sans-serif" font-size="8.5" font-weight="800">ALPK3</text>
-										<text x="39" y="26" fill="#0F172A" font-family="Arial, sans-serif" font-size="8.5" font-weight="800">INDONESIA</text>
-									</svg>
+								<span class="fc-badge-pill">
+									<img
+										src="<?php echo esc_url( FC_THEME_URI . '/assets/img/badge-alpk3-indonesia.svg' ); ?>"
+										alt="<?php esc_attr_e( 'ALPK3 INDONESIA', 'fresh-consultant' ); ?>"
+										loading="lazy"
+									>
 								</span>
 							</div>
 						</div>
@@ -50,21 +54,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<div class="fc-badge-group">
 							<span class="fc-badge-label"><?php esc_html_e( 'Tersertifikasi', 'fresh-consultant' ); ?></span>
 							<div class="fc-badge-items">
-								<span class="fc-badge-iso" aria-label="<?php esc_attr_e( 'Sertifikasi ISO 9001:2015', 'fresh-consultant' ); ?>">
-									<svg viewBox="0 0 42 42" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-										<rect width="42" height="42" rx="6" fill="#FFFFFF"/>
-										<circle cx="21" cy="21" r="15" stroke="#0F172A" stroke-width="1.5"/>
-										<text x="21" y="20" text-anchor="middle" fill="#0F172A" font-family="Arial, sans-serif" font-size="7.5" font-weight="800">ISO</text>
-										<text x="21" y="28" text-anchor="middle" fill="#15479C" font-family="Arial, sans-serif" font-size="5" font-weight="700">9001:2015</text>
-									</svg>
+								<span class="fc-badge-iso">
+									<img
+										src="<?php echo esc_url( FC_THEME_URI . '/assets/img/badge-iso-9001-2015.svg' ); ?>"
+										alt="<?php esc_attr_e( 'Sertifikasi ISO 9001:2015', 'fresh-consultant' ); ?>"
+										loading="lazy"
+									>
 								</span>
-								<span class="fc-badge-iso" aria-label="<?php esc_attr_e( 'Sertifikasi ISO 45001:2018', 'fresh-consultant' ); ?>">
-									<svg viewBox="0 0 42 42" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-										<rect width="42" height="42" rx="6" fill="#FFFFFF"/>
-										<circle cx="21" cy="21" r="15" stroke="#0F172A" stroke-width="1.5"/>
-										<text x="21" y="20" text-anchor="middle" fill="#0F172A" font-family="Arial, sans-serif" font-size="7.5" font-weight="800">ISO</text>
-										<text x="21" y="28" text-anchor="middle" fill="#15479C" font-family="Arial, sans-serif" font-size="5" font-weight="700">45001:2018</text>
-									</svg>
+								<span class="fc-badge-iso">
+									<img
+										src="<?php echo esc_url( FC_THEME_URI . '/assets/img/badge-iso-45001-2018.svg' ); ?>"
+										alt="<?php esc_attr_e( 'Sertifikasi ISO 45001:2018', 'fresh-consultant' ); ?>"
+										loading="lazy"
+									>
 								</span>
 							</div>
 						</div>

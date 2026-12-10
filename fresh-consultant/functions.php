@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FC_THEME_VERSION', '1.0.0' );
+define( 'FC_THEME_VERSION', '1.0.8' );
 define( 'FC_THEME_DIR', get_template_directory() );
 define( 'FC_THEME_URI', get_template_directory_uri() );
 
@@ -119,7 +119,7 @@ add_action( 'wp_enqueue_scripts', 'fc_enqueue_assets' );
  * @return bool
  */
 function fc_is_transparent_header() {
-	$is_transparent = is_page_template( 'page-pelatihan.php' ) || is_post_type_archive( 'pelatihan' );
+	$is_transparent = is_page_template( 'page-pelatihan.php' ) ;
 	return (bool) apply_filters( 'fc_is_transparent_header', $is_transparent );
 }
 
@@ -147,25 +147,6 @@ function fc_get_template_page_url( $template_file, $fallback_url = '#' ) {
 }
 
 /**
- * Menampilkan logo SVG Fresh Consultant yang mengikuti warna teks parent.
- */
-function fc_the_logo_svg() {
-	?>
-	<span class="fc-logo-mark" aria-hidden="true">
-		<svg viewBox="0 0 184 48" width="168" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
-			<circle cx="40" cy="24" r="20" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/>
-			<circle cx="48" cy="24" r="16" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2"/>
-			<path d="M10 15C28 8 52 9 68 18" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2" stroke-linecap="round"/>
-			<path d="M6 34C24 41 48 40 66 30" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.2" stroke-linecap="round"/>
-			<text x="16" y="22" fill="currentColor" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700" letter-spacing="1.2">FRESH</text>
-			<text x="20" y="38" fill="currentColor" font-family="Georgia, 'Times New Roman', serif" font-size="14" font-weight="700" letter-spacing="0.8">Consultant</text>
-		</svg>
-	</span>
-	<span class="screen-reader-text"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
-	<?php
-}
-
-/**
  * Menambahkan ikon panah dropdown pada item menu utama yang memiliki submenu.
  *
  * @param string   $title Judul item menu.
@@ -187,12 +168,15 @@ add_filter( 'nav_menu_item_title', 'fc_nav_menu_chevron', 10, 4 );
 
 /**
  * Fallback menu utama sesuai desain ketika menu wp-admin belum diatur.
+ *
+ * @param array $args Argumen dari wp_nav_menu().
  */
-function fc_primary_nav_fallback() {
+function fc_primary_nav_fallback( $args = array() ) {
+	$menu_class      = ! empty( $args['menu_class'] ) ? $args['menu_class'] : 'fc-nav-list';
 	$pelatihan_url   = fc_get_template_page_url( 'page-pelatihan.php', home_url( '/' ) );
 	$pendaftaran_url = fc_get_template_page_url( 'page-pendaftaran.php', '#footer-contact' );
 	?>
-	<ul id="primary-menu" class="fc-nav-list">
+	<ul class="<?php echo esc_attr( $menu_class ); ?>">
 		<li class="menu-item"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Beranda', 'fresh-consultant' ); ?></a></li>
 		<li class="menu-item"><a href="#"><?php esc_html_e( 'Tentang Kami', 'fresh-consultant' ); ?></a></li>
 		<li class="menu-item menu-item-has-children">

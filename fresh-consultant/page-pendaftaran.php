@@ -14,27 +14,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 $prefill_judul = isset( $_GET['pelatihan'] ) ? sanitize_text_field( wp_unslash( $_GET['pelatihan'] ) ) : '';
-$worker_image  = FC_THEME_URI . '/assets/img/pendaftaran-worker.jpg';
+$worker_image  = FC_THEME_URI . '/assets/img/daftar-pelatihan.webp';
 ?>
 
 <section class="fc-reg-section">
 	<div class="fc-container">
 		<div class="fc-reg-card">
 			<aside class="fc-reg-card__aside">
-				<div class="fc-reg-card__aside-bg" aria-hidden="true">
-					<svg viewBox="0 0 360 520" width="360" height="520" fill="none">
-						<circle cx="290" cy="300" r="165" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="26"/>
-						<circle cx="140" cy="410" r="155" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="24"/>
-					</svg>
-				</div>
+				<img
+					class="fc-reg-card__aside-bg-img"
+					src="<?php echo esc_url( $worker_image ); ?>"
+					alt="<?php esc_attr_e( 'Peserta pelatihan K3 Fresh Consultant', 'fresh-consultant' ); ?>"
+				>
 
 				<div class="fc-reg-card__aside-copy">
 					<h1 class="fc-reg-card__title"><?php esc_html_e( 'Pendaftaran Pelatihan', 'fresh-consultant' ); ?></h1>
 					<p class="fc-reg-card__subtitle"><?php esc_html_e( 'Lengkapi data secara bertahap', 'fresh-consultant' ); ?></p>
-				</div>
-
-				<div class="fc-reg-card__aside-media">
-					<img src="<?php echo esc_url( $worker_image ); ?>" alt="<?php esc_attr_e( 'Peserta pelatihan K3 Fresh Consultant', 'fresh-consultant' ); ?>">
 				</div>
 			</aside>
 
