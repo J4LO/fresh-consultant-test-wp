@@ -24,5 +24,12 @@
 - Saya ubah/perbaiki: -
 - Masalah yang ditemui: -
 
+## Fase 4 — Halaman Program Pelatihan (`Design1.1.png`)
+- Prompt: Membuat template `page-pelatihan.php`, `template-parts/card-pelatihan.php`, `template-parts/pagination.php`, aset gambar K3, serta query pencarian, 5 filter, 2 seksi, dan pagination.
+- Dibantu AI: Implementasi template katalog dengan 2 `WP_Query` independen (`pg_sertif` & `pg_non_sertif`), card horizontal, pagination bulat, gambar hero/kartu, dan styling `main.css` + `responsive.css`.
+- Saya ubah/perbaiki: -
+- Masalah yang ditemui: -
+
+
 
 
