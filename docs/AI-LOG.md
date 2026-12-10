@@ -49,10 +49,10 @@
 - Masalah yang ditemui: (1) Pada `screen-reader-text` permanen di HTML, teks tombol `Cari Pelatihan` sempat hilang di desktop; (2) di mobile, pill filter perlu diperkecil agar 3–4 pill terlihat dengan petunjuk geser; (3) `fc_primary_nav_fallback()` meng-hardcode `fc-nav-list` sehingga menu mobile tampil mendatar & bertumpuk dengan search bar; (4) ikon centang `.fc-check-row` tampak sedikit naik (~1px) dan tabel jadwal 3 kolom di `375px` terhimpit padding sehingga tanggal/tempat patah 2 baris.
 
 ## Fase 7 — Audit Kualitas, Dokumentasi, & Uji Install dari Nol
-- Prompt: Melakukan audit keamanan & kebersihan file, menyusun `README.md`, merapikan `AI-LOG.md`, dan menguji instalasi bersih dari nol (`docker compose down -v` lalu `up -d`).
-- Dibantu AI: Audit escaping/sanitasi/nonce, penyelarasan versi tema `style.css` & escaping `index.php`, penghapusan `.gitkeep` tak terpakai, penulisan `README.md`, serta uji bersih penuh (`down -v` → `up -d`).
-- Saya ubah/perbaiki: Menguji alur instalasi lengkap dari volume kosong hingga seluruh halaman, filter, detail, AJAX CPT `pendaftaran`, dan Mailpit terverifikasi berjalan dengan `WP_DEBUG` aktif.
-- Masalah yang ditemui: Tidak ada error pada tema (`debug.log` bersih).
+- Prompt: Melakukan audit keamanan & kebersihan file, menyusun `README.md` lengkap (termasuk screenshot, versi teruji, keamanan, batasan, kredit aset, dan rincian AI), merapikan folder `docs/`, serta menguji instalasi bersih dari nol (`docker compose down -v` lalu `up -d`).
+- Dibantu AI: Audit escaping/sanitasi/nonce, penyelarasan versi tema `style.css` & escaping `index.php`, pengambilan 4 screenshot headless Chrome ke `docs/screenshots/` dan verifikasi horizontal overflow (`1280px`, `768px`, `375px`), penulisan `README.md`, serta uji bersih penuh (`down -v` → `up -d`).
+- Saya ubah/perbaiki: Meminta penyusunan folder `docs/`, penambahan 9 poin dokumentasi di `README.md`, serta pemisahan bagian AI yang jujur antara temuan sendiri, bantuan AI, dan pemahaman teknis.
+- Masalah yang ditemui: Tidak ada error pada tema (`debug.log` bersih) dan seluruh viewport (`1280px`, `768px`, `375px`) lolos tanpa horizontal overflow (`scrollWidth <= clientWidth`).
 
 
 
