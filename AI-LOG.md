@@ -30,6 +30,13 @@
 - Saya ubah/perbaiki: -
 - Masalah yang ditemui: -
 
+## Fase 4b — Halaman Detail Pelatihan (`Design1.2.png`)
+- Prompt: Membuat `single-pelatihan.php`, styling detail & sidebar form, serta interaksi accordion kurikulum dan tab navigasi.
+- Dibantu AI: Implementasi `single-pelatihan.php` (hero detail, info bar, tab anchor, accordion modul, daftar syarat/fasilitas/metode, tabel jadwal, sidebar form sticky, dan 3 kartu rekomendasi), styling `main.css` + `responsive.css`, dan toggle JS di `main.js`.
+- Saya ubah/perbaiki: -
+- Masalah yang ditemui: -
+
+
 
 
 
