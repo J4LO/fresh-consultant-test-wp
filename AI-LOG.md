@@ -12,3 +12,10 @@
 - Saya ubah/perbaiki: -
 - Masalah yang ditemui: -
 
+## Fase 2 — Header & Footer Global
+- Prompt: Mengimplementasikan header 2 mode (transparan untuk Program Pelatihan & putih solid untuk halaman lain) dan footer navy global sesuai desain.
+- Dibantu AI: Implementasi `functions.php` (helper header mode, logo SVG, fallback menu, filter chevron), `header.php`, `footer.php`, styling di `main.css` & `responsive.css`, serta toggle mobile/search di `main.js`.
+- Saya ubah/perbaiki: -
+- Masalah yang ditemui: -
+
+

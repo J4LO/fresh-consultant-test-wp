@@ -1,17 +1,65 @@
 /**
  * Aturan responsif tema Fresh Consultant (1280px, 768px, 375px).
- * Detail per halaman akan dilengkapi pada masing-masing fase dan Fase 6.
  */
 
 @media (max-width: 1024px) {
 	:root {
 		--container-padding: 20px;
 	}
+
+	.fc-nav-list {
+		gap: 18px;
+	}
+
+	.fc-footer-grid {
+		grid-template-columns: 1.3fr 0.7fr 1fr;
+		gap: 32px;
+	}
+}
+
+@media (max-width: 900px) {
+	.fc-nav,
+	.fc-header-cta {
+		display: none;
+	}
+
+	.fc-mobile-toggle {
+		display: inline-flex;
+	}
+
+	.fc-footer-grid {
+		grid-template-columns: 1fr 1fr;
+		gap: 32px;
+	}
+
+	.fc-footer-company {
+		grid-column: 1 / -1;
+	}
 }
 
 @media (max-width: 768px) {
 	.fc-section {
 		padding-block: 40px;
+	}
+
+	.fc-header-inner {
+		min-height: 68px;
+	}
+
+	.site-footer {
+		padding: 48px 0 28px;
+	}
+}
+
+@media (max-width: 540px) {
+	.fc-footer-grid {
+		grid-template-columns: 1fr;
+		gap: 28px;
+	}
+
+	.fc-footer-bottom {
+		flex-direction: column;
+		align-items: flex-start;
 	}
 }
 
