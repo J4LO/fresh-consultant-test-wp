@@ -58,4 +58,13 @@ document.addEventListener('DOMContentLoaded', function () {
 			}
 		});
 	});
+
+	const autoSubmitSelects = document.querySelectorAll('.fc-filter-form select[data-auto-submit="true"]');
+	autoSubmitSelects.forEach(function (selectEl) {
+		selectEl.addEventListener('change', function () {
+			if (selectEl.form) {
+				selectEl.form.submit();
+			}
+		});
+	});
 });
