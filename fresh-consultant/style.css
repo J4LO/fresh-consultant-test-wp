@@ -1,0 +1,41 @@
+/*
+Theme Name: Fresh Consultant
+Theme URI: https://github.com/J4LO/fresh-consultant-test-wp
+Author: Fresh Consultant Developer
+Description: Tema WordPress custom untuk website pelatihan K3 Fresh Consultant (PT Fresh Galang Mandiri).
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 8.0
+Text Domain: fresh-consultant
+*/
+
+:root {
+	--color-navy: #081833;
+	--color-navy-alt: #0A1D3D;
+	--color-primary: #15479C;
+	--color-primary-hover: #0F377C;
+	--color-accent-light: #EFF4FB;
+	--color-surface: #FFFFFF;
+	--color-surface-soft: #F8FAFC;
+	--color-success: #16A34A;
+	--color-danger: #DC2626;
+	--color-text: #111827;
+	--color-text-muted: #6B7280;
+	--color-border: #E5E7EB;
+
+	--font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--font-serif: Georgia, 'Times New Roman', serif;
+
+	--radius-sm: 8px;
+	--radius-md: 12px;
+	--radius-lg: 16px;
+	--radius-pill: 9999px;
+
+	--shadow-card: 0 4px 20px rgba(8, 24, 51, 0.06);
+	--shadow-card-hover: 0 10px 28px rgba(8, 24, 51, 0.1);
+
+	--container-max: 1200px;
+	--container-padding: 20px;
+	--transition-base: 0.25s ease;
+}
