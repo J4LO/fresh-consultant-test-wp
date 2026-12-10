@@ -28,7 +28,7 @@ $lokasi_label   = ( ! empty( $lokasi_terms ) && ! is_wp_error( $lokasi_terms ) )
 $meta_parts = array_filter( array( $kategori_label, $lokasi_label ) );
 $meta_line  = implode( ' | ', $meta_parts );
 
-$fallback_thumb = FC_THEME_URI . '/assets/img/card-k3.jpg';
+$fallback_thumb = FC_THEME_URI . '/assets/img/pelatihan.webp';
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'fc-training-card' ); ?>>
 	<a class="fc-training-card__link" href="<?php echo esc_url( get_permalink() ); ?>">

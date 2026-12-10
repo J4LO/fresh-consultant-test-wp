@@ -30,11 +30,7 @@ while ( have_posts() ) :
 	$metode_text = ( ! empty( $metode_terms ) && ! is_wp_error( $metode_terms ) ) ? $metode_terms[0]->name : '-';
 	$lokasi_text = ( ! empty( $lokasi_terms ) && ! is_wp_error( $lokasi_terms ) ) ? $lokasi_terms[0]->name : '-';
 
-	$fallback_image  = FC_THEME_URI . '/assets/img/card-k3.jpg';
-	$pendaftaran_url = fc_get_template_page_url( 'page-pendaftaran.php', '#fc-detail-sidebar-form' );
-	if ( '#' !== $pendaftaran_url && '#fc-detail-sidebar-form' !== $pendaftaran_url ) {
-		$pendaftaran_url = add_query_arg( 'pelatihan', rawurlencode( get_the_title() ), $pendaftaran_url );
-	}
+	$fallback_image = FC_THEME_URI . '/assets/img/pelatihan.webp';
 	?>
 
 	<section class="fc-detail-hero">
@@ -220,9 +216,9 @@ while ( have_posts() ) :
 								<tbody>
 									<?php foreach ( $jadwal_rows as $row ) : ?>
 										<tr>
-											<td><strong><?php echo esc_html( $row['tanggal'] ); ?></strong></td>
-											<td><?php echo esc_html( $row['tempat'] ); ?></td>
-											<td><?php echo esc_html( $row['kota'] ); ?></td>
+											<td data-label="<?php esc_attr_e( 'Tanggal', 'fresh-consultant' ); ?>"><strong><?php echo esc_html( $row['tanggal'] ); ?></strong></td>
+											<td data-label="<?php esc_attr_e( 'Tempat', 'fresh-consultant' ); ?>"><?php echo esc_html( $row['tempat'] ); ?></td>
+											<td data-label="<?php esc_attr_e( 'Kota', 'fresh-consultant' ); ?>"><?php echo esc_html( $row['kota'] ); ?></td>
 										</tr>
 									<?php endforeach; ?>
 								</tbody>
@@ -281,14 +277,6 @@ while ( have_posts() ) :
 						<button type="submit" class="fc-btn-pill fc-btn-pill--primary fc-sidebar-form-card__submit">
 							<?php esc_html_e( 'Daftar Pelatihan Sekarang', 'fresh-consultant' ); ?>
 						</button>
-
-						<?php if ( '#fc-detail-sidebar-form' !== $pendaftaran_url ) : ?>
-							<p class="fc-sidebar-form-card__alt">
-								<a href="<?php echo esc_url( $pendaftaran_url ); ?>">
-									<?php esc_html_e( 'Atau isi form pendaftaran lengkap (3 langkah)', 'fresh-consultant' ); ?>
-								</a>
-							</p>
-						<?php endif; ?>
 					</form>
 				</div>
 			</aside>

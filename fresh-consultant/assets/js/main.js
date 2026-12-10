@@ -12,9 +12,26 @@ document.addEventListener('DOMContentLoaded', function () {
 	const searchBar = document.getElementById('fc-header-search');
 	const searchInput = document.getElementById('fc-header-search-input');
 
+	function closeSearchBar() {
+		if (searchToggle && searchBar) {
+			searchToggle.setAttribute('aria-expanded', 'false');
+			searchBar.hidden = true;
+		}
+	}
+
+	function closeMobileDrawer() {
+		if (mobileToggle && mobileDrawer) {
+			mobileToggle.setAttribute('aria-expanded', 'false');
+			mobileDrawer.hidden = true;
+		}
+	}
+
 	if (mobileToggle && mobileDrawer) {
 		mobileToggle.addEventListener('click', function () {
 			const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+			if (!isExpanded) {
+				closeSearchBar();
+			}
 			mobileToggle.setAttribute('aria-expanded', String(!isExpanded));
 			mobileDrawer.hidden = isExpanded;
 		});
@@ -23,6 +40,9 @@ document.addEventListener('DOMContentLoaded', function () {
 	if (searchToggle && searchBar) {
 		searchToggle.addEventListener('click', function () {
 			const isExpanded = searchToggle.getAttribute('aria-expanded') === 'true';
+			if (!isExpanded) {
+				closeMobileDrawer();
+			}
 			searchToggle.setAttribute('aria-expanded', String(!isExpanded));
 			searchBar.hidden = isExpanded;
 			if (!isExpanded && searchInput) {
@@ -35,17 +55,15 @@ document.addEventListener('DOMContentLoaded', function () {
 		if (event.key !== 'Escape') {
 			return;
 		}
-		if (mobileToggle && mobileDrawer && !mobileDrawer.hidden) {
-			mobileToggle.setAttribute('aria-expanded', 'false');
-			mobileDrawer.hidden = true;
+		if (mobileDrawer && !mobileDrawer.hidden) {
+			closeMobileDrawer();
 		}
-		if (searchToggle && searchBar && !searchBar.hidden) {
-			searchToggle.setAttribute('aria-expanded', 'false');
-			searchBar.hidden = true;
+		if (searchBar && !searchBar.hidden) {
+			closeSearchBar();
 		}
 	});
 
-	const dropdownParents = document.querySelectorAll('.fc-nav-list .menu-item-has-children > a');
+	const dropdownParents = document.querySelectorAll('.fc-nav-list .menu-item-has-children > a, .fc-mobile-nav-list .menu-item-has-children > a');
 	dropdownParents.forEach(function (trigger) {
 		trigger.addEventListener('click', function (event) {
 			if (window.innerWidth > 900) {

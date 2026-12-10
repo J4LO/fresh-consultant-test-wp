@@ -36,7 +36,16 @@ $fc_cta_url      = fc_get_template_page_url( 'page-pendaftaran.php', '#footer-co
 					if ( has_custom_logo() ) {
 						the_custom_logo();
 					} else {
-						fc_the_logo_svg();
+						$fc_logo_file = $fc_transparent ? 'logo-fresh-consultant-white.svg' : 'logo-fresh-consultant-dark.svg';
+						?>
+						<img
+							class="fc-brand-logo-img"
+							src="<?php echo esc_url( FC_THEME_URI . '/assets/img/' . $fc_logo_file ); ?>"
+							alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
+							width="110"
+							height="56"
+						>
+						<?php
 					}
 					?>
 				</a>

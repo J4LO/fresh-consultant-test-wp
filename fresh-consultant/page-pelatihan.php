@@ -107,7 +107,18 @@ $show_sertifikasi     = ( '' === $filter_sert || 'sertifikasi' === $filter_sert 
 $show_non_sertifikasi = ( '' === $filter_sert || 'non-sertifikasi' === $filter_sert );
 $has_active_filters   = ( '' !== $search_q || '' !== $filter_kat || '' !== $filter_met || '' !== $filter_sert || '' !== $filter_lok || 'terbaru' !== $filter_sort );
 
-$hero_image = FC_THEME_URI . '/assets/img/hero-pelatihan.jpg';
+$query_sertifikasi     = $show_sertifikasi ? new WP_Query( $build_section_args( 'sertifikasi', $pg_sertif ) ) : null;
+$query_non_sertifikasi = $show_non_sertifikasi ? new WP_Query( $build_section_args( 'non-sertifikasi', $pg_non_sertif ) ) : null;
+
+$total_results = 0;
+if ( $query_sertifikasi ) {
+	$total_results += (int) $query_sertifikasi->found_posts;
+}
+if ( $query_non_sertifikasi ) {
+	$total_results += (int) $query_non_sertifikasi->found_posts;
+}
+
+$hero_image = FC_THEME_URI . '/assets/img/hero-pelatihan.webp';
 ?>
 
 <section class="fc-hero" style="background-image: url('<?php echo esc_url( $hero_image ); ?>');">
@@ -141,12 +152,16 @@ $hero_image = FC_THEME_URI . '/assets/img/hero-pelatihan.jpg';
 					>
 				</div>
 				<button type="submit" class="fc-btn-pill fc-btn-pill--primary fc-search-submit">
-					<?php esc_html_e( 'Cari Pelatihan', 'fresh-consultant' ); ?>
+					<svg class="fc-search-submit__icon" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+						<circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.9"/>
+						<path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+					</svg>
+					<span class="btn-label"><?php esc_html_e( 'Cari Pelatihan', 'fresh-consultant' ); ?></span>
 				</button>
 			</div>
 
 			<div class="fc-filter-pills">
-				<div class="fc-select-pill">
+				<div class="fc-select-pill<?php echo '' !== $filter_kat ? ' is-active' : ''; ?>">
 					<select name="kategori" aria-label="<?php esc_attr_e( 'Filter Kategori', 'fresh-consultant' ); ?>" data-auto-submit="true">
 						<option value=""><?php esc_html_e( 'Kategori', 'fresh-consultant' ); ?></option>
 						<?php if ( ! empty( $kategori_terms ) && ! is_wp_error( $kategori_terms ) ) : ?>
@@ -159,7 +174,7 @@ $hero_image = FC_THEME_URI . '/assets/img/hero-pelatihan.jpg';
 					</select>
 				</div>
 
-				<div class="fc-select-pill">
+				<div class="fc-select-pill<?php echo '' !== $filter_met ? ' is-active' : ''; ?>">
 					<select name="metode" aria-label="<?php esc_attr_e( 'Filter Metode', 'fresh-consultant' ); ?>" data-auto-submit="true">
 						<option value=""><?php esc_html_e( 'Metode', 'fresh-consultant' ); ?></option>
 						<?php if ( ! empty( $metode_terms ) && ! is_wp_error( $metode_terms ) ) : ?>
@@ -172,7 +187,7 @@ $hero_image = FC_THEME_URI . '/assets/img/hero-pelatihan.jpg';
 					</select>
 				</div>
 
-				<div class="fc-select-pill">
+				<div class="fc-select-pill<?php echo '' !== $filter_sert ? ' is-active' : ''; ?>">
 					<select name="sertifikasi" aria-label="<?php esc_attr_e( 'Filter Sertifikasi', 'fresh-consultant' ); ?>" data-auto-submit="true">
 						<option value=""><?php esc_html_e( 'Sertifikasi', 'fresh-consultant' ); ?></option>
 						<?php if ( ! empty( $sertifikasi_terms ) && ! is_wp_error( $sertifikasi_terms ) ) : ?>
@@ -185,7 +200,7 @@ $hero_image = FC_THEME_URI . '/assets/img/hero-pelatihan.jpg';
 					</select>
 				</div>
 
-				<div class="fc-select-pill">
+				<div class="fc-select-pill<?php echo '' !== $filter_lok ? ' is-active' : ''; ?>">
 					<select name="lokasi" aria-label="<?php esc_attr_e( 'Filter Lokasi', 'fresh-consultant' ); ?>" data-auto-submit="true">
 						<option value=""><?php esc_html_e( 'Lokasi', 'fresh-consultant' ); ?></option>
 						<?php if ( ! empty( $lokasi_terms ) && ! is_wp_error( $lokasi_terms ) ) : ?>
@@ -198,17 +213,31 @@ $hero_image = FC_THEME_URI . '/assets/img/hero-pelatihan.jpg';
 					</select>
 				</div>
 
-				<div class="fc-select-pill">
+				<div class="fc-select-pill<?php echo 'terbaru' !== $filter_sort ? ' is-active' : ''; ?>">
 					<select name="urutkan" aria-label="<?php esc_attr_e( 'Urutkan pelatihan', 'fresh-consultant' ); ?>" data-auto-submit="true">
 						<option value="terbaru" <?php selected( $filter_sort, 'terbaru' ); ?>><?php esc_html_e( 'Urutkan', 'fresh-consultant' ); ?></option>
 						<option value="tanggal" <?php selected( $filter_sort, 'tanggal' ); ?>><?php esc_html_e( 'Tanggal Terdekat', 'fresh-consultant' ); ?></option>
 						<option value="judul_az" <?php selected( $filter_sort, 'judul_az' ); ?>><?php esc_html_e( 'Judul A–Z', 'fresh-consultant' ); ?></option>
 					</select>
 				</div>
+			</div>
 
+			<div class="fc-filter-summary">
+				<span class="fc-filter-summary__count">
+					<?php
+					echo esc_html(
+						sprintf(
+							/* translators: %d: jumlah pelatihan */
+							__( '%d pelatihan', 'fresh-consultant' ),
+							$total_results
+						)
+					);
+					?>
+				</span>
 				<?php if ( $has_active_filters ) : ?>
+					<span class="fc-filter-summary__sep" aria-hidden="true">&middot;</span>
 					<a class="fc-filter-reset" href="<?php echo esc_url( get_permalink() ); ?>">
-						<?php esc_html_e( 'Reset Filter', 'fresh-consultant' ); ?>
+						<?php esc_html_e( 'Reset', 'fresh-consultant' ); ?>
 					</a>
 				<?php endif; ?>
 			</div>
@@ -216,8 +245,7 @@ $hero_image = FC_THEME_URI . '/assets/img/hero-pelatihan.jpg';
 	</div>
 </section>
 
-<?php if ( $show_sertifikasi ) : ?>
-	<?php $query_sertifikasi = new WP_Query( $build_section_args( 'sertifikasi', $pg_sertif ) ); ?>
+<?php if ( $show_sertifikasi && $query_sertifikasi ) : ?>
 	<section id="seksi-sertifikasi" class="fc-catalog-section fc-catalog-section--light">
 		<div class="fc-container">
 			<h2 class="fc-catalog-heading"><?php esc_html_e( 'Sertifikasi', 'fresh-consultant' ); ?></h2>
@@ -252,8 +280,7 @@ $hero_image = FC_THEME_URI . '/assets/img/hero-pelatihan.jpg';
 	</section>
 <?php endif; ?>
 
-<?php if ( $show_non_sertifikasi ) : ?>
-	<?php $query_non_sertifikasi = new WP_Query( $build_section_args( 'non-sertifikasi', $pg_non_sertif ) ); ?>
+<?php if ( $show_non_sertifikasi && $query_non_sertifikasi ) : ?>
 	<section id="seksi-non-sertifikasi" class="fc-catalog-section fc-catalog-section--tinted">
 		<div class="fc-container fc-catalog-section__inner">
 			<h2 class="fc-catalog-heading"><?php esc_html_e( 'Non Sertifikasi', 'fresh-consultant' ); ?></h2>

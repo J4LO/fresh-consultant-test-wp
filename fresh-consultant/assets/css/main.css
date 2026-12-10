@@ -165,7 +165,9 @@ textarea {
 	color: #FFFFFF;
 }
 
-.fc-logo-mark svg {
+.fc-brand-logo-img {
+	height: 54px;
+	width: auto;
 	display: block;
 }
 
@@ -387,9 +389,18 @@ textarea {
 }
 
 .fc-mobile-nav-list .sub-menu {
+	display: none;
 	list-style: none;
 	margin: 0;
 	padding: 4px 0 8px 16px;
+}
+
+.fc-mobile-nav-list .menu-item-has-children.is-open > .sub-menu {
+	display: block;
+}
+
+.fc-mobile-nav-list .menu-item-has-children.is-open > a .fc-nav-chevron {
+	transform: rotate(180deg);
 }
 
 .fc-mobile-nav-list .sub-menu a {
@@ -477,6 +488,33 @@ textarea {
 .fc-badge-iso {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
+}
+
+.fc-badge-pill {
+	background-color: #FFFFFF;
+	border-radius: var(--radius-pill);
+	padding: 8px 18px;
+}
+
+.fc-badge-pill img {
+	height: 32px;
+	width: auto;
+}
+
+.fc-badge-iso {
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background-color: #FFFFFF;
+	overflow: hidden;
+}
+
+.fc-badge-iso img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transform: scale(1.1);
 }
 
 .fc-footer-heading {
@@ -696,6 +734,10 @@ a.fc-social-circle:hover,
 	padding-inline: 28px;
 }
 
+.fc-search-submit__icon {
+	display: none;
+}
+
 .fc-filter-pills {
 	display: flex;
 	flex-wrap: wrap;
@@ -721,6 +763,11 @@ a.fc-social-circle:hover,
 	pointer-events: none;
 }
 
+.fc-select-pill.is-active::after {
+	border-right-color: #FFFFFF;
+	border-bottom-color: #FFFFFF;
+}
+
 .fc-select-pill select {
 	appearance: none;
 	-webkit-appearance: none;
@@ -734,7 +781,7 @@ a.fc-social-circle:hover,
 	color: var(--color-text);
 	cursor: pointer;
 	outline: none;
-	transition: border-color var(--transition-base);
+	transition: border-color var(--transition-base), background-color var(--transition-base), color var(--transition-base);
 }
 
 .fc-select-pill select:hover,
@@ -742,11 +789,26 @@ a.fc-social-circle:hover,
 	border-color: var(--color-primary);
 }
 
+.fc-select-pill.is-active select {
+	background-color: var(--color-primary);
+	border-color: var(--color-primary);
+	color: #FFFFFF;
+	font-weight: 600;
+}
+
+.fc-filter-summary {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.82rem;
+	color: var(--color-text-muted);
+}
+
 .fc-filter-reset {
-	font-size: 0.83rem;
+	font-size: 0.82rem;
 	font-weight: 600;
 	color: var(--color-primary);
-	padding: 6px 10px;
+	padding: 0;
 }
 
 .fc-filter-reset:hover {
@@ -1186,7 +1248,7 @@ a.fc-pagination__btn--nav:hover {
 
 .fc-check-row svg {
 	color: var(--color-text-muted);
-	margin-top: 2px;
+	margin-top: 3px;
 	flex-shrink: 0;
 }
 
@@ -1268,6 +1330,22 @@ a.fc-pagination__btn--nav:hover {
 	transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
+.fc-form-group input::placeholder,
+.fc-form-group textarea::placeholder {
+	color: #9CA3AF;
+}
+
+.fc-form-group input[type="number"]::-webkit-outer-spin-button,
+.fc-form-group input[type="number"]::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+.fc-form-group input[type="number"] {
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+
 .fc-form-group textarea {
 	height: auto;
 	min-height: 92px;
@@ -1321,17 +1399,6 @@ a.fc-pagination__btn--nav:hover {
 	margin-top: 4px;
 }
 
-.fc-sidebar-form-card__alt {
-	margin: 12px 0 0;
-	text-align: center;
-	font-size: 0.78rem;
-	color: var(--color-primary);
-}
-
-.fc-sidebar-form-card__alt a:hover {
-	text-decoration: underline;
-}
-
 /* Related Section */
 .fc-related-section {
 	padding: 48px 0 72px;
@@ -1376,16 +1443,23 @@ a.fc-pagination__btn--nav:hover {
 	position: relative;
 	background: linear-gradient(165deg, #06152E 0%, #0A214A 100%);
 	color: #FFFFFF;
-	padding: 36px 28px 0;
+	padding: 36px 28px;
+	min-height: 470px;
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
+	justify-content: flex-start;
 	overflow: hidden;
 }
 
-.fc-reg-card__aside-bg {
+.fc-reg-card__aside-bg-img {
 	position: absolute;
 	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: bottom center;
+	transform: scale(1.04);
+	z-index: 1;
 	pointer-events: none;
 }
 
@@ -1406,22 +1480,6 @@ a.fc-pagination__btn--nav:hover {
 	margin: 0;
 	font-size: 0.92rem;
 	color: rgba(255, 255, 255, 0.85);
-}
-
-.fc-reg-card__aside-media {
-	position: relative;
-	z-index: 2;
-	margin-top: 24px;
-	margin-inline: -28px;
-}
-
-.fc-reg-card__aside-media img {
-	width: 100%;
-	height: 310px;
-	object-fit: cover;
-	object-position: top center;
-	mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 1) 18%);
-	-webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 1) 18%);
 }
 
 .fc-reg-card__main {
@@ -1597,6 +1655,91 @@ a.fc-pagination__btn--nav:hover {
 		transition: none;
 	}
 }
+
+/* =========================================================
+   Penyesuaian Desktop Detail Pelatihan (Design1.2, >= 992px)
+   ========================================================= */
+
+@media (min-width: 992px) {
+	.fc-detail-hero__title {
+		color: var(--color-navy);
+	}
+
+	.fc-detail-hero__media {
+		box-shadow: 0 12px 32px rgba(8, 24, 51, 0.08);
+	}
+
+	.fc-detail-infobar {
+		background-color: #EFF3F6;
+	}
+
+	.fc-detail-tabs {
+		position: sticky;
+		top: 0;
+		z-index: 30;
+	}
+
+	body.admin-bar .fc-detail-tabs {
+		top: 32px;
+	}
+
+	.fc-detail-section {
+		scroll-margin-top: 76px;
+	}
+
+	body.admin-bar .fc-detail-section {
+		scroll-margin-top: 108px;
+	}
+
+	.fc-detail-main__grid {
+		grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+		gap: 44px;
+		align-items: start;
+	}
+
+	.fc-detail-sidebar {
+		position: sticky;
+		top: 76px;
+	}
+
+	body.admin-bar .fc-detail-sidebar {
+		top: 108px;
+	}
+
+	.fc-check-row {
+		align-items: center;
+		min-width: 0;
+	}
+
+	.fc-check-row svg {
+		margin-top: 0;
+	}
+
+	.fc-check-row span {
+		min-width: 0;
+		overflow-wrap: break-word;
+		white-space: normal;
+	}
+
+	.fc-sidebar-form-card input::placeholder {
+		color: #9CA3AF;
+	}
+
+	.fc-schedule-table-wrap {
+		overflow: hidden;
+		background-color: #FFFFFF;
+	}
+
+	.fc-schedule-table th,
+	.fc-schedule-table td {
+		text-align: left;
+	}
+
+	.fc-related-section {
+		background-color: var(--color-surface-soft);
+	}
+}
+
 
 
 
