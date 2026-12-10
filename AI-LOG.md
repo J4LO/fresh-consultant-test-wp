@@ -18,4 +18,11 @@
 - Saya ubah/perbaiki: -
 - Masalah yang ditemui: -
 
+## Fase 3 — Model Data: CPT, Taxonomy, Meta Box, & Data Dummy
+- Prompt: Membuat CPT `pelatihan`, 4 taxonomy pendukung filter, meta box detail pelatihan, CPT internal `pendaftaran`, dan mengisi 16 data dummy.
+- Dibantu AI: Pembuatan `inc/cpt-pelatihan.php` (CPT, taxonomy, meta box ber-nonce, helper parsing kurikulum/jadwal, serta seeder 16 data dummy) dan `inc/cpt-pendaftaran.php` (CPT admin-only, meta box detail, custom admin columns).
+- Saya ubah/perbaiki: -
+- Masalah yang ditemui: -
+
+
 
