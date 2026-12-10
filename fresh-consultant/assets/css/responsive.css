@@ -53,6 +53,18 @@
 	.fc-detail-sidebar {
 		position: static;
 	}
+
+	.fc-reg-card {
+		grid-template-columns: 1fr;
+	}
+
+	.fc-reg-card__aside {
+		padding: 28px 24px;
+	}
+
+	.fc-reg-card__aside-media {
+		display: none;
+	}
 }
 
 @media (max-width: 768px) {
@@ -89,6 +101,14 @@
 	.fc-detail-infobar__item + .fc-detail-infobar__item {
 		border-left: 0;
 		border-top: 1px solid var(--color-border);
+	}
+
+	.fc-reg-card__main {
+		padding: 28px 20px;
+	}
+
+	.fc-step-grid-2 {
+		grid-template-columns: 1fr;
 	}
 }
 
